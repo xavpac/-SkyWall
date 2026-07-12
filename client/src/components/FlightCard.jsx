@@ -1,9 +1,8 @@
 import Header from "./Header";
-import MiniMap from "./MiniMap";
+import LiveMap from "./LiveMap";
 import LocationCard from "./LocationCard";
 
 export default function FlightCard({ aircraft, position }) {
-
   if (!aircraft) {
     return (
       <div
@@ -49,7 +48,12 @@ export default function FlightCard({ aircraft, position }) {
         ✈️
       </div>
 
-      <h2 style={{ textAlign: "center", marginBottom: 5 }}>
+      <h2
+        style={{
+          textAlign: "center",
+          marginBottom: 5,
+        }}
+      >
         {aircraft.model}
       </h2>
 
@@ -81,8 +85,8 @@ export default function FlightCard({ aircraft, position }) {
         <div>🧭 <b>Direction :</b> {aircraft.direction}</div>
         <div>📈 <b>Altitude :</b> {aircraft.altitude} m</div>
         <div>🚀 <b>Vitesse :</b> {aircraft.speed} km/h</div>
-        <div>🛫 <b>Départ :</b> {aircraft.departure}</div>
-        <div>🛬 <b>Arrivée :</b> {aircraft.arrival}</div>
+        <div>🛫 <b>Départ :</b> {aircraft.departure || "-"}</div>
+        <div>🛬 <b>Arrivée :</b> {aircraft.arrival || "-"}</div>
       </div>
 
       <div
@@ -97,9 +101,14 @@ export default function FlightCard({ aircraft, position }) {
         ⏱️ Passage estimé : {aircraft.eta}
       </div>
 
-      <MiniMap aircraft={aircraft} position={position} />
+      <LiveMap
+        aircraft={aircraft}
+        position={position}
+      />
 
-      <LocationCard position={position} />
+      <LocationCard
+        position={position}
+      />
     </div>
   );
 }
