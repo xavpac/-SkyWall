@@ -2,7 +2,25 @@ import Header from "./Header";
 import MiniMap from "./MiniMap";
 import LocationCard from "./LocationCard";
 
-export default function FlightCard() {
+export default function FlightCard({ aircraft, position }) {
+
+  if (!aircraft) {
+    return (
+      <div
+        style={{
+          background: "#182338",
+          borderRadius: 25,
+          padding: 40,
+          color: "white",
+          width: 520,
+          textAlign: "center",
+        }}
+      >
+        Recherche des avions...
+      </div>
+    );
+  }
+
   return (
     <div
       style={{
@@ -31,13 +49,8 @@ export default function FlightCard() {
         ✈️
       </div>
 
-      <h2
-        style={{
-          textAlign: "center",
-          marginBottom: 5,
-        }}
-      >
-        Airbus A320
+      <h2 style={{ textAlign: "center", marginBottom: 5 }}>
+        {aircraft.model}
       </h2>
 
       <p
@@ -48,7 +61,7 @@ export default function FlightCard() {
           marginBottom: 20,
         }}
       >
-        Air France • AF7362
+        {aircraft.airline} • {aircraft.flight}
       </p>
 
       <hr
@@ -64,12 +77,12 @@ export default function FlightCard() {
           fontSize: 18,
         }}
       >
-        <div>📍 <b>Distance :</b> 8,4 km</div>
-        <div>🧭 <b>Direction :</b> Nord-Ouest</div>
-        <div>📈 <b>Altitude :</b> 11 200 m</div>
-        <div>🚀 <b>Vitesse :</b> 836 km/h</div>
-        <div>🛫 <b>Départ :</b> Lyon</div>
-        <div>🛬 <b>Arrivée :</b> Paris</div>
+        <div>📍 <b>Distance :</b> {aircraft.distance} km</div>
+        <div>🧭 <b>Direction :</b> {aircraft.direction}</div>
+        <div>📈 <b>Altitude :</b> {aircraft.altitude} m</div>
+        <div>🚀 <b>Vitesse :</b> {aircraft.speed} km/h</div>
+        <div>🛫 <b>Départ :</b> {aircraft.departure}</div>
+        <div>🛬 <b>Arrivée :</b> {aircraft.arrival}</div>
       </div>
 
       <div
@@ -81,12 +94,12 @@ export default function FlightCard() {
           fontSize: 22,
         }}
       >
-        ⏱️ Passage estimé : 2 min 14
+        ⏱️ Passage estimé : {aircraft.eta}
       </div>
 
-      <MiniMap />
+      <MiniMap aircraft={aircraft} position={position} />
 
-      <LocationCard />
+      <LocationCard position={position} />
     </div>
   );
 }

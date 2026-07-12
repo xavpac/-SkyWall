@@ -8,6 +8,7 @@ export const aircrafts = [
     longitude: 4.82,
     altitude: 11200,
     speed: 836,
+    heading: 315,
     departure: "Lyon",
     arrival: "Paris",
   },
@@ -20,7 +21,8 @@ export const aircrafts = [
     longitude: 5.20,
     altitude: 11800,
     speed: 905,
+    heading: 135,
     departure: "Dubaï",
     arrival: "Lyon",
-  }
+  },
 ];
